@@ -1,0 +1,9 @@
+import { requireRole } from "@/lib/auth/session";
+import { AppShell } from "@/components/app/app-shell";
+
+export const dynamic = "force-dynamic";
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const session = await requireRole("STUDENT");
+  return <AppShell session={session}>{children}</AppShell>;
+}

@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
+/*
+ * ============================================================================
+ *  BRAND TOKENS — Born Foundation
+ *  The main site (born-foundation.vercel.app) could not be read from the build
+ *  sandbox, so these are PLACEHOLDER values chosen to be accessible (WCAG AA on
+ *  white). Replace ONLY this block with the main site's hex values/fonts and the
+ *  whole app follows. Status colours (safe/warning/critical) are deliberately
+ *  separate from the brand so a brand change can never weaken their meaning.
+ * ============================================================================
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #1e3a8a;            /* primary — header, primary buttons */
+  --brand-foreground: #ffffff;
+  --brand-soft: #e8eefb;       /* tinted surfaces, selected nav */
+  --brand-accent: #2563eb;     /* links, focus ring */
+
+  --background: #f6f7fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #eef1f6;
+  --muted-foreground: #475569;
+  --border: #dbe1ea;
+  --input: #cbd5e1;
+  --ring: var(--brand-accent);
+  --radius: 0.75rem;
+
+  /* status — high-contrast pairs (text on tint ≥ 7:1) */
+  --safe: #166534;
+  --safe-soft: #dcfce7;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --critical: #991b1b;
+  --critical-soft: #fee2e2;
+  --leave: #1e40af;
+  --leave-soft: #dbeafe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #3b5bcc;
+    --brand-foreground: #ffffff;
+    --brand-soft: #1b2442;
+    --brand-accent: #7aa2ff;
+
+    --background: #0b1020;
+    --foreground: #e5e9f2;
+    --card: #121a2e;
+    --card-foreground: #e5e9f2;
+    --muted: #1a2338;
+    --muted-foreground: #a3adc2;
+    --border: #263252;
+    --input: #33415f;
+
+    --safe: #86efac;
+    --safe-soft: #0f2d1c;
+    --warning: #fcd34d;
+    --warning-soft: #33250a;
+    --critical: #fca5a5;
+    --critical-soft: #3a1212;
+    --leave: #93c5fd;
+    --leave-soft: #14244a;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-accent: var(--brand-accent);
+  --color-safe: var(--safe);
+  --color-safe-soft: var(--safe-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-leave: var(--leave);
+  --color-leave-soft: var(--leave-soft);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-sans-app), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-app), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  /* reserve the scrollbar so opening dialogs never shifts layout */
+  scrollbar-gutter: stable;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS safe-area for the sticky bottom action bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
