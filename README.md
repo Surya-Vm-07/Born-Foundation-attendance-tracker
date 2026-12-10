@@ -19,12 +19,12 @@ npm run db:seed
 npm run dev
 ```
 
-App runs on **http://localhost:5000** (`npm run dev` / `npm start`).
+App runs on **http://localhost:5050** (`npm run dev` / `npm start`).
 
 ### macOS notes
 
 - Postgres via Homebrew: `brew install postgresql@16 && brew services start postgresql@16`. It is keg-only, so add `/opt/homebrew/opt/postgresql@16/bin` to `PATH`. The superuser is **your Mac username with no password**, so `DATABASE_OWNER_URL=postgres://<mac-user>@localhost:5432/born_attendance`.
-- Port 5000 is taken by **AirPlay Receiver** on macOS 12+. Turn it off in System Settings → General → AirDrop & Handoff, or run `npx next dev -p 5001`.
+- The app uses port **5050**, which avoids 3000 (common dev servers) and 5000 (AirPlay Receiver). If 5050 is also busy: `npx next dev -p <free port>`, and set `SMOKE_BASE_URL` to match.
 - `npm ci` failing with `ECONNRESET` is a network drop: rerun it (`npm ci --fetch-retries=5`). The `ERESOLVE overriding peer dependency` lines are warnings only.
 
 Demo password `BornDemo@2026`: `ADM001`, `FAC001`, `BF26SD001`…`BF26SD020`, `PAR003`.
