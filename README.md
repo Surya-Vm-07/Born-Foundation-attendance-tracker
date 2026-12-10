@@ -12,7 +12,7 @@ Mobile-first attendance PWA for Born Foundation: faculty tap-to-mark entry (auto
 ## Local quick start
 
 ```bash
-cp .env.example .env.local   # fill DATABASE_URL (born_app), DATABASE_OWNER_URL, AUTH_SECRET, CRON_SECRET
+cp .env.example .env         # fill DATABASE_URL (born_app), DATABASE_OWNER_URL, AUTH_SECRET, CRON_SECRET
 npm ci
 npm run db:migrate
 npm run db:seed
