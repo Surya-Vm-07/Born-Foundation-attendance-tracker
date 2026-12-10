@@ -11,7 +11,7 @@ import { randomUUID } from "node:crypto";
 import { Client } from "pg";
 import { addDays, dayOfWeek, istNow } from "../src/lib/time";
 
-const BASE = process.env.SMOKE_BASE_URL ?? "http://localhost:3000";
+const BASE = process.env.SMOKE_BASE_URL ?? "http://localhost:5000";
 const PW = process.env.SEED_PASSWORD ?? "BornDemo@2026";
 let failures = 0;
 let passes = 0;
